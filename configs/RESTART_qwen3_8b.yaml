@@ -1,0 +1,30 @@
+name: RESTART-Qwen3_8B
+class_name: RESTARTSearcher
+api_type: "vllm"
+api_model: "Qwen/Qwen3-8B"
+api_url: "http://localhost:{}/v1"
+thinking_enabled: false
+num_evaluators: 4
+global_max_sample_num: 1000
+num_concepts_in_prompt_header: 5
+reset_period: 72000
+samples_per_prompt: 4
+num_islands: 10
+residual_config:
+  type: "e2e"
+  e2e_timeout: 60
+  
+concept_llm:
+  enable: true
+  p_new: 0.1
+  threshold: 0.8
+  max_concepts: 20  # Maximum number of concepts in library, removes lowest fit_score when exceeded
+  min_fit_to_add: 40.0  # Lower threshold since improvement-based scoring is more conservative
+
+wandb_config:
+  enabled: false
+  project: "llm-symbolic-regression"  # Optional: custom project name 
+
+init:
+  type: "e2e"
+  e2e_timeout: 60
